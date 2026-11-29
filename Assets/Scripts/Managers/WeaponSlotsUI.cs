@@ -59,6 +59,7 @@ public class WeaponSlotsUI : MonoBehaviour
             icons[i] = ic.AddComponent<Image>();
             icons[i].preserveAspect = true;
             icons[i].raycastTarget = false;
+            icons[i].enabled = false;   // пустой слот без иконки (иначе белый квадрат)
             RectTransform ir = icons[i].rectTransform;
             ir.anchorMin = Vector2.zero; ir.anchorMax = Vector2.one;
             ir.offsetMin = new Vector2(6, 6); ir.offsetMax = new Vector2(-6, -6);

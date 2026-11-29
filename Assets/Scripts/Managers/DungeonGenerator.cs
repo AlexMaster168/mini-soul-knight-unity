@@ -136,7 +136,7 @@ public class DungeonGenerator : MonoBehaviour
             }
             if (Camera.main != null)
                 Camera.main.transform.position = new Vector3(0, 0, -10);
-        }, () => transitioning = false);
+        }, () => { transitioning = false; Story.FloorIntro(1); });
     }
 
     // ================= ГЕНЕРАЦИЯ =================
@@ -686,7 +686,7 @@ public class DungeonGenerator : MonoBehaviour
         if (transitioning) return;
         transitioning = true;
         floor++;
-        FloorTransition.Get().Play("FLOOR " + floor, GetTheme(floor).name, BuildNextFloor, () => transitioning = false);
+        FloorTransition.Get().Play("FLOOR " + floor, GetTheme(floor).name, BuildNextFloor, () => { transitioning = false; Story.FloorIntro(floor); });
     }
 
     void BuildNextFloor()

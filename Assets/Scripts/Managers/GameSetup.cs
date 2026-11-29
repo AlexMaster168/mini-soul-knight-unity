@@ -35,6 +35,7 @@ public class GameSetup : MonoBehaviour
             boomerang = profile.boomerang,
             wobble = profile.wobble,
             trail = profile.trail,
+            explodeAtEnd = profile.explodeAtEnd,
             style = profile.style,
             color = profile.color,
             enemy = false

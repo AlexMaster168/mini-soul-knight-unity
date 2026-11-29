@@ -92,6 +92,22 @@ public class GameOverUI : MonoBehaviour
         floorRect.pivot = new Vector2(0.5f, 0.5f);
         floorRect.sizeDelta = new Vector2(300, 35);
 
+
+        GameObject storyObj = new GameObject("StoryText");
+        storyObj.transform.SetParent(gameOverPanel.transform, false);
+        Text storyText = storyObj.AddComponent<Text>();
+        storyText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        storyText.fontSize = 22;
+        storyText.fontStyle = FontStyle.Italic;
+        storyText.color = new Color(0.85f, 0.85f, 1f, 0.9f);
+        storyText.alignment = TextAnchor.MiddleCenter;
+        storyText.text = Story.DeathLine;
+        RectTransform storyRect = storyObj.GetComponent<RectTransform>();
+        storyRect.anchorMin = new Vector2(0.5f, 0.37f);
+        storyRect.anchorMax = new Vector2(0.5f, 0.37f);
+        storyRect.pivot = new Vector2(0.5f, 0.5f);
+        storyRect.sizeDelta = new Vector2(1300, 70);
+
         CreateButton("RESTART [R]", new Vector2(0.5f, 0.28f), new Color(0.8f, 0.2f, 0.2f, 0.95f), RestartGame);
     }
 
@@ -140,12 +156,12 @@ public class GameOverUI : MonoBehaviour
         subText.fontSize = 24;
         subText.color = new Color(0.6f, 0.9f, 0.6f);
         subText.alignment = TextAnchor.MiddleCenter;
-        subText.text = "Boss defeated!";
+        subText.text = "The Seal of Dawn is restored!";
         RectTransform subRect = subObj.GetComponent<RectTransform>();
         subRect.anchorMin = new Vector2(0.5f, 0.62f);
         subRect.anchorMax = new Vector2(0.5f, 0.62f);
         subRect.pivot = new Vector2(0.5f, 0.5f);
-        subRect.sizeDelta = new Vector2(400, 35);
+        subRect.sizeDelta = new Vector2(700, 35);
 
         GameObject scoreObj = new GameObject("FinalScore");
         scoreObj.transform.SetParent(gameOverPanel.transform, false);
@@ -178,7 +194,23 @@ public class GameOverUI : MonoBehaviour
         floorRect.pivot = new Vector2(0.5f, 0.5f);
         floorRect.sizeDelta = new Vector2(300, 35);
 
-        CreateButton("PLAY AGAIN [R]", new Vector2(0.5f, 0.25f), new Color(0.2f, 0.7f, 0.2f, 0.95f), RestartGame);
+
+        GameObject storyObj = new GameObject("StoryText");
+        storyObj.transform.SetParent(gameOverPanel.transform, false);
+        Text storyText = storyObj.AddComponent<Text>();
+        storyText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        storyText.fontSize = 22;
+        storyText.fontStyle = FontStyle.Italic;
+        storyText.color = new Color(0.85f, 0.85f, 1f, 0.9f);
+        storyText.alignment = TextAnchor.MiddleCenter;
+        storyText.text = Story.Epilogue;
+        RectTransform storyRect = storyObj.GetComponent<RectTransform>();
+        storyRect.anchorMin = new Vector2(0.5f, 0.32f);
+        storyRect.anchorMax = new Vector2(0.5f, 0.32f);
+        storyRect.pivot = new Vector2(0.5f, 0.5f);
+        storyRect.sizeDelta = new Vector2(1300, 70);
+
+        CreateButton("PLAY AGAIN [R]", new Vector2(0.5f, 0.2f), new Color(0.2f, 0.7f, 0.2f, 0.95f), RestartGame);
     }
 
     void CreateButton(string label, Vector2 anchor, Color color, UnityEngine.Events.UnityAction onClick)

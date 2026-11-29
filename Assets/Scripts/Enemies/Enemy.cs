@@ -43,6 +43,10 @@ public class Enemy : MonoBehaviour
     public bool IsFrozen { get { return Time.time < frozenUntil; } }
     public void Freeze(float seconds) { frozenUntil = Time.time + seconds; }
 
+    // пауза на реплику босса: не действует и не получает урон
+    [HideInInspector] public float holdUntil;
+    public bool IsHeld { get { return Time.time < holdUntil; } }
+
     public Transform playerTransform { get { return player; } }
     public SpriteRenderer Sprite { get { return spriteRenderer; } }
     public Vector3 BaseScale { get { return baseScale; } }
@@ -81,6 +85,8 @@ public class Enemy : MonoBehaviour
             if (spawnTimer <= 0f) transform.localScale = baseScale;
             return;
         }
+
+        if (IsHeld) return;
 
         if (Time.time < frozenUntil)
         {
@@ -186,6 +192,10 @@ public class Enemy : MonoBehaviour
             case "Turret": case "Archer": case "Shooter": return new Color(1f, 0.8f, 0.3f);
             case "Sentry": case "Blinker": return new Color(1f, 0.4f, 0.9f);
             case "CrownedBoar": return new Color(1f, 0.6f, 0.2f);
+            case "GraveKnight": return new Color(0.55f, 1f, 0.7f);
+            case "FrostQueen": return new Color(0.55f, 0.9f, 1f);
+            case "Kraken": return new Color(0.35f, 0.75f, 0.85f);
+            case "DemonLord": return new Color(1f, 0.3f, 0.15f);
             default: return new Color(1f, 0.3f, 0.3f);
         }
     }
@@ -197,8 +207,10 @@ public class Enemy : MonoBehaviour
             case "IceMage": case "FireMage": case "NecroMage": case "Lich": case "Warlock": case "StormMage":
             case "Wraith": case "Shadow": case "Nightmare": case "Harpy": case "Sentry": case "Blinker":
             case "Shaman": case "Necromancer": case "Dragon": case "Mage": case "FireElemental":
-            case "Vortex": case "VoidEye": case "Cultist":
+            case "Vortex": case "VoidEye": case "Cultist": case "Kraken": case "DemonLord":
                 return BulletStyle.Orb;
+            case "FrostQueen": return BulletStyle.Shard;
+            case "GraveKnight": return BulletStyle.Streak;
             default: return BulletStyle.Round;
         }
     }
@@ -529,7 +541,7 @@ public class Enemy : MonoBehaviour
 
     public void TakeDamage(int dmg, Vector2 hitDir = default(Vector2))
     {
-        if (spawnTimer > 0f) return;
+        if (spawnTimer > 0f || IsHeld) return;
         if (damageTakenMult < 1f) dmg = Mathf.Max(1, Mathf.RoundToInt(dmg * damageTakenMult));
         if (ability != null) dmg = ability.ModifyDamage(dmg, hitDir);
 
@@ -641,6 +653,7 @@ public class Enemy : MonoBehaviour
                 else ProceduralMusic.Instance.SetBossMode(false);
             }
 
+            Story.BossDefeated(enemyType, lastFloor);
             if (lastFloor)
             {
                 if (GameOverUI.Instance != null)

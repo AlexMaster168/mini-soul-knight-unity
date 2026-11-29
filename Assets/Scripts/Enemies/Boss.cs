@@ -27,7 +27,7 @@ public class Boss : MonoBehaviour
 
     void Update()
     {
-        if (enemy == null || player == null || enemy.IsSpawning || enemy.IsFrozen) return;
+        if (enemy == null || player == null || enemy.IsSpawning || enemy.IsFrozen || enemy.IsHeld) return;
 
         specialTimer -= Time.deltaTime;
         ultTimer -= Time.deltaTime;
@@ -76,6 +76,7 @@ public class Boss : MonoBehaviour
         if (EffectsManager.Instance != null)
             EffectsManager.Instance.SpawnDeathEffect(transform.position);
         HudHint.Flash(newPhase == 3 ? "The boss is enraged!" : "The boss grows stronger!", 2f);
+        Story.BossPhase(enemy.enemyType, newPhase);
         SpawnFollowers(FollowerType(), 2);
     }
 
@@ -98,6 +99,10 @@ public class Boss : MonoBehaviour
             case "Dragon": return "Imp";
             case "GolemKing": return "Charger";
             case "SpiderQueen": return "Spider";
+            case "GraveKnight": return "Zombie";
+            case "FrostQueen": return "Wolf";
+            case "Kraken": return "Snake";
+            case "DemonLord": return "Imp";
             default: return "Blinker";   // VoidEye
         }
     }
@@ -153,6 +158,26 @@ public class Boss : MonoBehaviour
                 else if (pick == 1) StartCoroutine(Leap());
                 else SpawnFollowers("Spider", 3);
                 break;
+            case "GraveKnight":
+                if (pick == 0) StartCoroutine(SwordWave(2));
+                else if (pick == 1) StartCoroutine(CrossSlash(false));
+                else StartCoroutine(Charge(1));
+                break;
+            case "FrostQueen":
+                if (pick == 0) IceFan(9);
+                else if (pick == 1) StartCoroutine(Blizzard(5));
+                else StartCoroutine(IceSpiral(1.6f));
+                break;
+            case "Kraken":
+                if (pick == 0) StartCoroutine(Tentacles(5));
+                else if (pick == 1) StartCoroutine(InkSpray());
+                else StartCoroutine(Whirlpool(1.6f));
+                break;
+            case "DemonLord":
+                if (pick == 0) StartCoroutine(Hellfire(6));
+                else if (pick == 1) StartCoroutine(Blink());
+                else StartCoroutine(Meteor());
+                break;
             default: // VoidEye
                 if (pick == 0) StartCoroutine(VoidBeams(1.6f));
                 else if (pick == 1) StartCoroutine(Blink());
@@ -194,6 +219,31 @@ public class Boss : MonoBehaviour
                 yield return StartCoroutine(Leap());
                 yield return StartCoroutine(Leap());
                 break;
+            case "GraveKnight":
+                HudHint.Flash("Requiem of Blades!", 2f);
+                StartCoroutine(BladeCircle());
+                yield return StartCoroutine(CrossSlash(true));
+                yield return StartCoroutine(SwordWave(3));
+                break;
+            case "FrostQueen":
+                HudHint.Flash("Eternal Winter!", 2f);
+                StartCoroutine(Blizzard(10));
+                yield return StartCoroutine(IceSpiral(3f));
+                break;
+            case "Kraken":
+                HudHint.Flash("Maelstrom!", 2f);
+                StartCoroutine(Whirlpool(2.6f));
+                StartCoroutine(Tentacles(8));
+                yield return StartCoroutine(VoidBeams(2.4f));
+                break;
+            case "DemonLord":
+                HudHint.Flash("Apocalypse!", 2f);
+                StartCoroutine(Hellfire(12));
+                yield return StartCoroutine(Blink());
+                yield return StartCoroutine(Meteor());
+                yield return StartCoroutine(Blink());
+                FireRing(24);
+                break;
             default: // VoidEye
                 HudHint.Flash("Singularity!", 2f);
                 StartCoroutine(GravityPull(2.2f));
@@ -229,17 +279,17 @@ public class Boss : MonoBehaviour
     }
 
     // Красный круг на земле: через delay наносит урон всем, кто в нём
-    void Telegraph(Vector2 pos, float radius, float delay, int dmg)
+    void Telegraph(Vector2 pos, float radius, float delay, int dmg, Color? tint = null)
     {
-        StartCoroutine(TelegraphRoutine(pos, radius, delay, dmg));
+        StartCoroutine(TelegraphRoutine(pos, radius, delay, dmg, tint ?? new Color(1f, 0.2f, 0.2f, 0.4f)));
     }
 
-    IEnumerator TelegraphRoutine(Vector2 pos, float radius, float delay, int dmg)
+    IEnumerator TelegraphRoutine(Vector2 pos, float radius, float delay, int dmg, Color tint)
     {
         GameObject g = new GameObject("BossTelegraph");
         g.transform.position = pos;
         SpriteRenderer tsr = g.AddComponent<SpriteRenderer>();
-        tsr.sprite = SpriteGenerator.CreateCircle(32, new Color(1f, 0.2f, 0.2f, 0.4f));
+        tsr.sprite = SpriteGenerator.CreateCircle(32, tint);
         tsr.sortingOrder = 3;
 
         float t = 0f;
@@ -393,5 +443,185 @@ public class Boss : MonoBehaviour
                 prb.position = Vector2.MoveTowards(prb.position, transform.position, 4.5f * Time.deltaTime);
             yield return null;
         }
+    }
+    // ================= Павший рыцарь =================
+
+    // Волны клинков: широкая дуга быстрых лезвий
+    IEnumerator SwordWave(int waves)
+    {
+        busy = true;
+        for (int w = 0; w < waves; w++)
+        {
+            Vector2 toPlayer = (PlayerPos - (Vector2)transform.position).normalized;
+            for (int i = -4; i <= 4; i++)
+            {
+                Vector2 dir = Quaternion.Euler(0, 0, i * 11f + (w % 2) * 5.5f) * toPlayer;
+                enemy.FireBullet(dir, enemy.damage / 2, 14f, 0.55f);
+            }
+            yield return new WaitForSeconds(0.35f);
+        }
+        busy = false;
+    }
+
+    // Крестовый удар: линии лезвий крестом, в ярости ещё и диагональный
+    IEnumerator CrossSlash(bool both)
+    {
+        busy = true;
+        int passes = both ? 2 : 1;
+        for (int p = 0; p < passes; p++)
+        {
+            float baseAngle = p * 45f;
+            for (int n = 0; n < 5; n++)
+            {
+                for (int k = 0; k < 4; k++)
+                {
+                    float a = (baseAngle + k * 90f) * Mathf.Deg2Rad;
+                    enemy.FireBullet(new Vector2(Mathf.Cos(a), Mathf.Sin(a)), enemy.damage / 3, 12f + n * 1.5f, 0.5f);
+                }
+                yield return new WaitForSeconds(0.08f);
+            }
+            yield return new WaitForSeconds(0.3f);
+        }
+        busy = false;
+    }
+
+    // Кольцо призрачных мечей вокруг игрока
+    IEnumerator BladeCircle()
+    {
+        Vector2 center = PlayerPos;
+        Color tint = new Color(0.4f, 1f, 0.6f, 0.4f);
+        for (int i = 0; i < 6; i++)
+        {
+            float a = i * 60f * Mathf.Deg2Rad;
+            Telegraph(enemy.ClampToRoom(center + new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * 2.4f), 1.3f, 1.1f,
+                Mathf.RoundToInt(enemy.damage * 1.2f), tint);
+            yield return new WaitForSeconds(0.1f);
+        }
+        yield return new WaitForSeconds(0.6f);
+        Telegraph(center, 1.4f, 0.8f, Mathf.RoundToInt(enemy.damage * 1.5f), tint);
+    }
+
+    // ================= Снежная королева =================
+
+    void IceFan(int count)
+    {
+        Vector2 toPlayer = (PlayerPos - (Vector2)transform.position).normalized;
+        for (int i = 0; i < count; i++)
+        {
+            float spread = (i - (count - 1) / 2f) * 10f;
+            Vector2 dir = Quaternion.Euler(0, 0, spread) * toPlayer;
+            enemy.FireBullet(dir, enemy.damage / 2, 16f, 0.5f);
+        }
+    }
+
+    // Метель: голубые круги-предупреждения сыплются вокруг игрока
+    IEnumerator Blizzard(int count)
+    {
+        for (int i = 0; i < count; i++)
+        {
+            Vector2 pos = i == 0 ? PlayerPos : PlayerPos + Random.insideUnitCircle * 4.5f;
+            Telegraph(enemy.ClampToRoom(pos), 1.4f, 1.1f, Mathf.RoundToInt(enemy.damage * 1.2f), new Color(0.5f, 0.85f, 1f, 0.4f));
+            yield return new WaitForSeconds(0.2f);
+        }
+    }
+
+    // Ледяная спираль: два рукава осколков вращаются вокруг королевы
+    IEnumerator IceSpiral(float duration)
+    {
+        busy = true;
+        float t = 0f, angle = 0f;
+        while (t < duration)
+        {
+            for (int k = 0; k < 2; k++)
+            {
+                float a = angle + k * Mathf.PI;
+                enemy.FireBullet(new Vector2(Mathf.Cos(a), Mathf.Sin(a)), enemy.damage / 3, 10f, 0.45f);
+            }
+            angle += 22f * Mathf.Deg2Rad;
+            t += 0.07f;
+            yield return new WaitForSeconds(0.07f);
+        }
+        busy = false;
+    }
+
+    // ================= Кракен =================
+
+    // Щупальца бьют из-под воды: круги вокруг игрока
+    IEnumerator Tentacles(int count)
+    {
+        for (int i = 0; i < count; i++)
+        {
+            Vector2 pos = i == 0 ? PlayerPos : PlayerPos + Random.insideUnitCircle.normalized * Random.Range(1.5f, 4f);
+            Telegraph(enemy.ClampToRoom(pos), 1.2f, 0.9f, Mathf.RoundToInt(enemy.damage * 1.3f), new Color(0.6f, 0.2f, 0.7f, 0.4f));
+            yield return new WaitForSeconds(0.15f);
+        }
+    }
+
+    // Чернильный залп: веер тёмных шаров, летящих волнами
+    IEnumerator InkSpray()
+    {
+        busy = true;
+        for (int w = 0; w < 3; w++)
+        {
+            Vector2 toPlayer = (PlayerPos - (Vector2)transform.position).normalized;
+            for (int i = -3; i <= 3; i++)
+            {
+                Vector2 dir = Quaternion.Euler(0, 0, i * 14f + Random.Range(-4f, 4f)) * toPlayer;
+                enemy.FireBullet(dir, enemy.damage / 2, Random.Range(8f, 12f), 0.6f, BulletStyle.Orb, new Color(0.3f, 0.15f, 0.45f));
+            }
+            yield return new WaitForSeconds(0.3f);
+        }
+        busy = false;
+    }
+
+    // Водоворот: притяжение и кольца пузырей
+    IEnumerator Whirlpool(float duration)
+    {
+        StartCoroutine(GravityPull(duration));
+        busy = true;
+        float t = 0f;
+        int n = 0;
+        while (t < duration)
+        {
+            FireRing(10, n * 0.3f);
+            n++;
+            t += 0.5f;
+            yield return new WaitForSeconds(0.5f);
+        }
+        busy = false;
+    }
+
+    // ================= Повелитель демонов =================
+
+    // Адское пламя: столбы огня цепочкой к игроку
+    IEnumerator Hellfire(int count)
+    {
+        Vector2 from = transform.position;
+        Vector2 to = PlayerPos;
+        for (int i = 0; i < count; i++)
+        {
+            float k = (i + 1f) / count;
+            Vector2 pos = Vector2.Lerp(from, to, k) + Random.insideUnitCircle * 0.6f;
+            if (i == count - 1) pos = PlayerPos;
+            Telegraph(enemy.ClampToRoom(pos), 1.3f, 0.8f, Mathf.RoundToInt(enemy.damage * 1.2f), new Color(1f, 0.45f, 0.1f, 0.45f));
+            yield return new WaitForSeconds(0.12f);
+        }
+    }
+
+    // Метеор: огромный круг на месте игрока, затем кольцо огня из точки удара
+    IEnumerator Meteor()
+    {
+        busy = true;
+        Vector2 target = enemy.ClampToRoom(PlayerPos);
+        Telegraph(target, 3f, 1.4f, Mathf.RoundToInt(enemy.damage * 2f), new Color(1f, 0.3f, 0.05f, 0.4f));
+        FireSpread(5);
+        yield return new WaitForSeconds(1.45f);
+        for (int i = 0; i < 14; i++)
+        {
+            float a = i * (360f / 14f) * Mathf.Deg2Rad;
+            GameSetup.Instance.SpawnEnemyBullet(target, new Vector2(Mathf.Cos(a), Mathf.Sin(a)), Mathf.Max(1, enemy.damage / 3),
+                new Color(1f, 0.45f, 0.1f), 11f, 0.45f, BulletStyle.Orb);
+        }
+        busy = false;
     }
 }

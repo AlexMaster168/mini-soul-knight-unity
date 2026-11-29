@@ -362,6 +362,7 @@ public static class LobbyController
         }
 
         FloorTransition.Get().Banner("LOBBY", "Pick your hero, then enter the portal", 3f);
+        Story.Prologue();
     }
 
     static void Wall(Sprite sprite, Vector3 pos)
@@ -495,7 +496,7 @@ public class LobbyUI : MonoBehaviour
         scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
         scaler.referenceResolution = new Vector2(1920, 1080);
 
-        crystalHud = UiKit.MakeText(transform, "CrystalHud", 26, new Color(0.6f, 0.9f, 1f), TextAnchor.UpperLeft, 24, 20, 600, 90);
+        crystalHud = UiKit.MakeText(transform, "CrystalHud", 26, new Color(0.6f, 0.9f, 1f), TextAnchor.UpperLeft, 24, 110, 600, 90);
         crystalHud.fontStyle = FontStyle.Bold;
 
         panel = new GameObject("LobbyPanel");

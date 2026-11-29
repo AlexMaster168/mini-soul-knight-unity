@@ -155,6 +155,28 @@ public static class GameData
         { "Hammer", new WeaponData("Hammer", 110, 1.0f, 1, 0, 0f, 1.6f, 0f, true, true) },
         { "Chakram", new WeaponData("Chakram", 40, 0.7f, 1, 0, 16f, 0.6f, 0f, true) },
         { "ShurikenFan", new WeaponData("ShurikenFan", 22, 0.4f, 3, 8, 20f, 0.45f, 0.35f) },
+
+        // Арсенал хранителей
+        { "Magnum", new WeaponData("Magnum", 75, 0.65f, 1, 14, 30f, 0.45f, 0.03f) },
+        { "Flintlock", new WeaponData("Flintlock", 95, 1.1f, 1, 10, 24f, 0.5f, 0.04f) },
+        { "P90", new WeaponData("P90", 7, 0.05f, 1, 2, 26f, 0.3f, 0.18f) },
+        { "Skorpion", new WeaponData("Skorpion", 9, 0.07f, 2, 3, 22f, 0.3f, 0.25f) },
+        { "AutoShotgun", new WeaponData("AutoShotgun", 12, 0.35f, 5, 12, 19f, 0.32f, 0.28f) },
+        { "DragonBreath", new WeaponData("DragonBreath", 14, 0.85f, 7, 20, 14f, 0.4f, 0.35f) },
+        { "BurstRifle", new WeaponData("BurstRifle", 20, 0.32f, 3, 7, 28f, 0.4f, 0.06f) },
+        { "Longbow", new WeaponData("Longbow", 90, 0.9f, 1, 0, 32f, 0.45f, 0.02f, true) },
+        { "Barrett", new WeaponData("Barrett", 190, 2.2f, 1, 38, 55f, 0.35f, 0f, true) },
+        { "Tesla", new WeaponData("Tesla", 28, 0.18f, 2, 7, 22f, 0.35f, 0.3f) },
+        { "CryoCannon", new WeaponData("CryoCannon", 70, 0.9f, 1, 20, 16f, 0.6f, 0.04f, false, true) },
+        { "GatlingLaser", new WeaponData("GatlingLaser", 14, 0.06f, 1, 3, 34f, 0.18f, 0.12f, true) },
+        { "BlackHole", new WeaponData("BlackHole", 140, 2.4f, 1, 55, 6f, 0.9f, 0f, true, true) },
+        { "ClusterLauncher", new WeaponData("ClusterLauncher", 45, 1.3f, 3, 30, 12f, 0.45f, 0.35f, false, true) },
+        { "MeteorStaff", new WeaponData("MeteorStaff", 85, 0.9f, 1, 22, 13f, 0.7f, 0.05f, false, true) },
+        { "BubbleGun", new WeaponData("BubbleGun", 16, 0.2f, 3, 5, 10f, 0.5f, 0.45f) },
+        { "Kunai", new WeaponData("Kunai", 32, 0.25f, 2, 0, 26f, 0.35f, 0.12f, true) },
+        { "Halberd", new WeaponData("Halberd", 95, 0.75f, 1, 0, 0f, 1.5f, 0f, true) },
+        { "Claymore", new WeaponData("Claymore", 130, 1.05f, 1, 0, 0f, 1.8f, 0f, true) },
+        { "Nunchaku", new WeaponData("Nunchaku", 26, 0.15f, 1, 0, 0f, 0.9f, 0f, true) },
     };
 
     public static Dictionary<string, EnemyData> Enemies = new Dictionary<string, EnemyData>
@@ -251,5 +273,9 @@ public static class GameData
         { "GolemKing", new EnemyData("GolemKing", 900, 26, 1.4f, 2f, 2f, true, 12f, 1.2f, 6, false, 0f, false, 2.2f) },
         { "SpiderQueen", new EnemyData("SpiderQueen", 650, 22, 3.2f, 2f, 1.2f, true, 11f, 1.4f, 4, false, 0f, true, 2.2f) },
         { "Necromancer", new EnemyData("Necromancer", 1000, 20, 2f, 2f, 2f, true, 10f, 1.5f, 3, false, 0f, true, 2.0f) },
+        { "GraveKnight", new EnemyData("GraveKnight", 850, 24, 2.4f, 2f, 1.4f, true, 11f, 1.3f, 3, false, 0f, false, 2.1f) },
+        { "FrostQueen", new EnemyData("FrostQueen", 950, 22, 2f, 2f, 1.6f, true, 13f, 1.1f, 5, false, 0f, false, 2.1f) },
+        { "Kraken", new EnemyData("Kraken", 1200, 24, 1.2f, 2.2f, 2f, true, 12f, 1.3f, 6, false, 0f, false, 2.6f) },
+        { "DemonLord", new EnemyData("DemonLord", 1300, 28, 2.2f, 2f, 1.5f, true, 13f, 1f, 5, false, 0f, false, 2.4f) },
     };
 }

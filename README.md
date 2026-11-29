@@ -1,6 +1,18 @@
 # Soul Knight Clone
 
-Roguelike dungeon crawler в стиле Soul Knight на Unity. Вся графика и звуки генерируются кодом: процедурные подземелья на 5 этажей, 49 видов оружия, 60+ типов врагов, 6 боссов, торговцы, супер-способности, роботы-компаньоны, постоянные улучшения, лобби с покупкой героев и скинов. Интерфейс полностью на украинском.
+Roguelike dungeon crawler в стиле Soul Knight на Unity. Вся графика и звуки генерируются кодом: процедурные подземелья на 5 этажей, сюжет с диалогами, 70 видов оружия, 60+ типов врагов, 10 боссов, торговцы, супер-способности, роботы-компаньоны, постоянные улучшения, лобби с покупкой героев и скинов. Интерфейс полностью на украинском.
+
+![Лобби](docs/screenshots/lobby.png)
+
+| | |
+|---|---|
+| ![Могильный рыцарь](docs/screenshots/boss-grave-knight.png) | ![Снежная королева](docs/screenshots/boss-frost-queen.png) |
+| ![Повелитель демонов](docs/screenshots/boss-demon-lord.png) | ![Кракен](docs/screenshots/boss-kraken.png) |
+| ![Бой](docs/screenshots/combat.png) | ![Описание оружия](docs/screenshots/weapon-info.png) |
+
+## Скачать
+
+Готовая сборка для Windows лежит в [Releases](https://github.com/AlexMaster168/mini-soul-knight-unity/releases): скачай `SoulKnight-Windows.zip`, распакуй и запусти `SoulKnight.exe`. Unity не нужен.
 
 ## Запуск
 
@@ -16,6 +28,26 @@ Play.bat
 3. Нажми Play
 
 Версия Unity: 6000.0.x (проект создан на 6000.0.77f1).
+
+### Сборка exe
+```
+Build.bat
+```
+Собирает игру в batchmode без открытия редактора: `Builds/SoulKnight/SoulKnight.exe` и архив `Builds/SoulKnight-Windows.zip` для релиза. Лог сборки - `Builds/build.log`. Перед сборкой закрой Unity с этим проектом. Если Unity стоит в другом месте, задай путь: `set UNITY=D:\Unity\Editor\Unity.exe` и запусти `Build.bat`. `Build.bat nopause` - без паузы в конце (для скриптов).
+
+То же самое из редактора: меню **Build > Build Windows**.
+
+## Сюжет: Печать Рассвета
+
+Под подземельем спит **Око Пустоты** (Void Eye). Пять Хранителей когда-то стерегли Печать Рассвета, но Печать треснула, и шёпот Ока превратил их в чудовищ. Ты - последний **Фонарщик** (Lantern-bearer). Ведёт тебя **Старый Хранитель** - голос из фонаря.
+
+- **Пролог** в лобби: Хранитель рассказывает, что случилось и что делать
+- **Вступление к каждому этажу**: что здесь произошло и чего ждать
+- **Каждый босс говорит**: реплика при появлении (пока он говорит, он не атакует и неуязвим), фраза ярости в 3 фазе и последние слова
+- **Осколки Печати**: за каждого побеждённого босса Хранитель отдаёт осколок (всего 4), с ними можно идти на Око
+- **Эпилог** на экране победы и отдельная фраза на экране смерти
+
+Диалоги идут в панели сверху с портретом говорящего и эффектом печатной машинки. Игра при этом не останавливается, **Enter** - пропустить реплику. Все тексты переведены на украинский и английский.
 
 ## Как проходит игра
 
@@ -106,7 +138,7 @@ Classic, Crimson, Emerald, Shadow, Frost, Sunset, Neon, Golden, Blossom, Ocean, 
 - Миникарта в правом нижнем углу (комнаты торговцев отмечены отдельным цветом)
 - Сложность растёт: здоровье врагов x(1 + 0.3 за этаж), здоровье боссов растёт с этажом
 
-## Оружие (49 видов)
+## Оружие (70 видов)
 
 Слотов: **8 обычных** + **9-й слот - клинок ближнего боя** (RustyBlade). Клинок включается вручную клавишей 9 и **автоматически, когда кончилась энергия**.
 
@@ -114,15 +146,40 @@ Classic, Crimson, Emerald, Shadow, Frost, Sunset, Neon, Golden, Blossom, Ocean, 
 
 | Класс | Оружие |
 |-------|--------|
-| Пистолеты | Pistol, Dual, Revolver, DesertEagle, GoldenGun |
-| Дробовики | Shotgun, SuperShotgun, TacticalSG, Blunderbuss |
-| ПП | Uzi, Thompson, Vector |
-| Автоматы | AK, LMG, Famas, SCAR, ArcRifle |
-| Снайперки | Sniper, AWP, Crossbow, Railgun |
-| Энергетическое | Laser, LaserRifle, Plasma, Shock, Thunder, IceGun, PoisonGun, VoidBeam |
-| Тяжёлое | Rocket, Flamethrower, HolyGrenade, GrenadeLauncher, Minigun |
-| Экзотическое | Boomerang, Chakram, ShurikenFan, Star Wand, FairyGun |
-| Ближний бой | Sword, Katana, Mace, Axe, Scythe, Spear, Dagger, Hammer, RustyBlade |
+| Пистолеты | Pistol, Dual, Revolver, DesertEagle, GoldenGun, **Magnum**, **Flintlock** |
+| Дробовики | Shotgun, SuperShotgun, TacticalSG, Blunderbuss, **AutoShotgun**, **DragonBreath** |
+| ПП | Uzi, Mac10, Thompson, Vector, **P90**, **Skorpion** |
+| Автоматы | AK, M4, LMG, Famas, SCAR, **BurstRifle** |
+| Снайперки | Sniper, AWP, Crossbow, Railgun, **Longbow**, **Barrett** |
+| Энергетическое | Laser, LaserRifle, Plasma, Shock, Thunder, IceGun, PoisonGun, ArcRifle, VoidBeam, **Tesla**, **CryoCannon**, **GatlingLaser** |
+| Тяжёлое | Rocket, Flamethrower, HolyGrenade, GrenadeLauncher, Minigun, **BlackHole**, **ClusterLauncher** |
+| Экзотическое | Boomerang, Chakram, ShurikenFan, Star Wand, FairyGun, **MeteorStaff**, **BubbleGun**, **Kunai** |
+| Ближний бой | Sword, Katana, Mace, Axe, Scythe, Spear, Dagger, Hammer, **Halberd**, **Claymore**, **Nunchaku**, RustyBlade |
+
+Новые (жирным) 20 стволов:
+
+| Оружие | Фишка |
+|--------|-------|
+| Magnum | ручная пушка: 75 урона за пулю, сильная отдача |
+| Flintlock | старинный пистоль: медленный, но 95 урона |
+| P90 | очень быстрый ПП, почти не тратит энергию |
+| Skorpion | автоматический пистолет, по две пули за выстрел |
+| AutoShotgun | автоматический дробовик |
+| DragonBreath | дробовик с зажигательными патронами, конус огня |
+| BurstRifle | очереди по три пули |
+| Longbow | лук: стрелы пробивают ряды врагов, без энергии |
+| Barrett | крупнокалиберная винтовка, 190 урона насквозь |
+| Tesla | хаотичные искры-молнии |
+| CryoCannon | ледяной осколок с морозным взрывом |
+| GatlingLaser | поток пробивных красных лучей |
+| BlackHole | медленная сингулярность: летит сквозь врагов и схлопывается огромным взрывом в конце пути |
+| ClusterLauncher | три гранаты веером |
+| MeteorStaff | посох с взрывными огненными шарами |
+| BubbleGun | игрушечная пушка с виляющими пузырями |
+| Kunai | метательные ножи насквозь, без энергии |
+| Halberd | длинный пробивной выпад |
+| Claymore | огромный двуручник, 130 урона |
+| Nunchaku | очень быстрые удары |
 
 Редкость зависит от урона: Common, Rare, Epic, Legendary.
 
@@ -155,6 +212,10 @@ Classic, Crimson, Emerald, Shadow, Frost, Sunset, Neon, Golden, Blossom, Ocean, 
 | Dragon | 1500 |
 | GolemKing | 900 |
 | SpiderQueen | 650 |
+| **GraveKnight** | 850 |
+| **FrostQueen** | 950 |
+| **Kraken** | 1200 |
+| **DemonLord** | 1300 |
 | VoidEye (финальный, 5-й этаж) | 2200 |
 
 Бои идут в 3 фазы (с 60% и 30% здоровья босс ускоряется и злеет). У каждого босса свои способности и **суперспособность 3 фазы**, а также **мелкие прислужники**, которые бегут на игрока и пополняются по ходу боя (после смерти босса они гибнут):
@@ -166,9 +227,13 @@ Classic, Crimson, Emerald, Shadow, Frost, Sunset, Neon, Golden, Blossom, Ocean, 
 | Dragon | Imp | огненное дыхание конусом, веер, огненный дождь с кругами-предупреждениями | Inferno: дождь из 9 кругов и дыхание |
 | GolemKing | Charger | землетрясение кольцами, топот, каменный щит (-65% получаемого урона) | Earthquake: щит и 5 колец |
 | SpiderQueen | Spider | паутинный веер, прыжок с кругом, стая пауков | Broodstorm: 5 пауков и два прыжка |
+| **GraveKnight** | Zombie | волны клинков дугой, крестовой удар, таранный рывок | Requiem of Blades: кольцо мечей вокруг игрока, двойной крест и волны |
+| **FrostQueen** | Wolf | веер ледяных осколков, метель (голубые круги), ледяная спираль | Eternal Winter: метель из 10 кругов и долгая спираль |
+| **Kraken** | Snake | щупальца из-под пола (фиолетовые круги), чернильный залп, водоворот с притяжением | Maelstrom: водоворот, 8 щупалец и вращающиеся лучи |
+| **DemonLord** | Imp | цепочка огненных столбов к игроку, телепорт, метеор с огромным кругом | Apocalypse: 12 столбов, два телепорта, метеор и кольцо огня |
 | VoidEye | Blinker | лучи-вихри, телепорт к игроку, гравитационное притяжение | Singularity: притяжение и вращающиеся лучи |
 
-Красные круги на земле предупреждают об ударе: из них надо выйти до конца заполнения.
+Круги на земле предупреждают об ударе: из них надо выйти до конца заполнения. У новых боссов круги своего цвета: зелёные мечи Рыцаря, голубая метель Королевы, фиолетовые щупальца Кракена, оранжевое пламя Демона.
 
 ## Золото и торговцы
 
@@ -258,8 +323,8 @@ Classic, Crimson, Emerald, Shadow, Frost, Sunset, Neon, Golden, Blossom, Ocean, 
 ```
 Assets/Scripts/
   Enemies/    Enemy, EnemyAbility, Boss
-  Managers/   DungeonGenerator, RoomManager, PixelArt, Lobby, Loc, GameData,
-              UIManager, WeaponSlotsUI, GameOverUI, SceneSetup, CameraFollow ...
+  Managers/   DungeonGenerator, RoomManager, PixelArt, Lobby, Loc, GameData, Story,
+              UIManager, WeaponSlotsUI, GameOverUI, SceneSetup, CameraFollow, AutoShots ...
   Player/     PlayerController, Inventory, WeaponAnimator,
               PlayerAbilities, PlayerProgression
   Shop/       ShopUI, WeaponShopUI, WeaponMerchant, ShopKeeper
@@ -268,6 +333,8 @@ Assets/Scripts/
 ```
 
 Сцена собирается кодом при старте (`SceneSetup`): префабов нет.
+
+Скриншоты для README снимаются автоматически: `SoulKnight.exe -autoshots <папка> -screen-width 1600 -screen-height 900 -screen-fullscreen 0` сам проходит лобби, бой и четырёх боссов, сохраняет PNG и закрывается (`AutoShots.cs`). После такого запуска игра запомнит оконный режим, вернуть полный экран можно запуском с `-screen-fullscreen 1`.
 
 ## Системные требования
 

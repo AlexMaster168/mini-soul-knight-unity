@@ -13,6 +13,7 @@ public class BulletSpec
     public bool boomerang;
     public float wobble;
     public bool trail;
+    public bool explodeAtEnd;   // пролетает сквозь врагов и взрывается в конце пути
     public BulletStyle style = BulletStyle.Round;
     public Color color = Color.white;
 }
@@ -135,7 +136,7 @@ public class Bullet : MonoBehaviour
                 Enemy enemy = hit.GetComponent<Enemy>();
                 if (enemy == null || alreadyHit.Contains(enemy)) continue;
 
-                if (spec.aoeRadius > 0f)
+                if (spec.aoeRadius > 0f && !spec.explodeAtEnd)
                 {
                     Explode();
                     Kill();

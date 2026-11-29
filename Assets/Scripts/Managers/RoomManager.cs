@@ -45,7 +45,9 @@ public class RoomManager : MonoBehaviour
         "Berserker", "ShieldKnight", "Blinker", "Sentry"
     };
 
-    static readonly string[] allBosses = { "CrownedBoar", "Necromancer", "Dragon", "GolemKing", "SpiderQueen" };
+    public static string ForceBoss;   // для режима скриншотов: какой босс появится следующим
+
+    static readonly string[] allBosses = { "CrownedBoar", "Necromancer", "Dragon", "GolemKing", "SpiderQueen", "GraveKnight", "FrostQueen", "Kraken", "DemonLord" };
 
     public bool IsStarted { get { return started; } }
 
@@ -127,15 +129,19 @@ public class RoomManager : MonoBehaviour
         if (pool.Count == 0) pool.AddRange(allBosses);
         string type = pool[Random.Range(0, pool.Count)];
         if (floor >= DungeonGenerator.MaxFloors) type = "VoidEye"; // финальный босс
+        if (!string.IsNullOrEmpty(ForceBoss)) { type = ForceBoss; ForceBoss = null; }
         used.Add(type);
         Vector2 pos = (Vector2)roomData.worldCenter + new Vector2(0, 1.5f);
         enemiesAlive = 1;
         SpawnEnemy(pos, type, floor);
+        // пока босс произносит реплику, он не атакует и неуязвим
+        if (lastSpawned != null) lastSpawned.holdUntil = Time.time + 4.2f;
 
         FloorTransition.Get().Banner("BOSS", BossTitle(type), 2.2f);
+        Story.BossIntro(type);
     }
 
-    static string BossTitle(string type)
+    public static string BossTitle(string type)
     {
         switch (type)
         {
@@ -145,6 +151,10 @@ public class RoomManager : MonoBehaviour
             case "VoidEye": return "The Void Eye";
             case "GolemKing": return "The Golem King";
             case "SpiderQueen": return "The Spider Queen";
+            case "GraveKnight": return "The Grave Knight";
+            case "FrostQueen": return "The Frost Queen";
+            case "Kraken": return "The Abyssal Kraken";
+            case "DemonLord": return "The Demon Lord";
             default: return type;
         }
     }

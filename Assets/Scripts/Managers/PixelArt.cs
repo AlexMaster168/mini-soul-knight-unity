@@ -1097,6 +1097,124 @@ public static class PixelArt
         });
     }
 
+    // Фонарь Старого Хранителя (портрет в диалогах)
+    public static Sprite Lantern()
+    {
+        return Cached("lantern", () =>
+        {
+            var c = new PixelCanvas(24, 24);
+            Color glow = new Color(1f, 0.85f, 0.35f), brass = new Color(0.75f, 0.55f, 0.25f);
+            c.Ell(12, 11, 9f, 9f, new Color(1f, 0.75f, 0.3f, 0.25f));
+            c.Ring(12, 21, 1.5f, 2.6f, brass);
+            c.Rect(8, 17, 15, 18, brass);
+            c.Rect(7, 6, 16, 16, new Color(0.35f, 0.25f, 0.15f));
+            c.Rect(8, 7, 15, 15, glow);
+            c.Ell(11.5f, 10.5f, 2.2f, 3.2f, W);
+            c.Ell(11.5f, 9.5f, 1.2f, 1.6f, O);
+            c.Rect(6, 4, 17, 5, brass);
+            c.Outline(K);
+            return c.ToSprite();
+        });
+    }
+
+    // Павший рыцарь: рогатый шлем, плащ и огромный меч
+    public static Sprite GraveKnight()
+    {
+        return Cached("graveknight", () =>
+        {
+            var c = new PixelCanvas(32, 32);
+            Color a = new Color(0.38f, 0.42f, 0.5f), b = Dk(a), l = Lt(a), cape = new Color(0.45f, 0.1f, 0.14f), glow = new Color(0.45f, 1f, 0.65f);
+            c.Rect(6, 3, 15, 19, cape);
+            c.Rect(11, 1, 14, 8, b); c.Rect(10, 1, 14, 2, DD);
+            c.Ell(16, 13, 7f, 6.5f, a);
+            c.Ell(16, 14, 4f, 4f, l);
+            c.Rect(14, 9, 15, 17, b);
+            c.Ell(8.5f, 17, 3f, 2.6f, l);
+            c.Ell(16, 23, 5.5f, 5f, a);
+            c.Rect(11, 22, 15, 23, K); c.Rect(12, 22, 13, 22, glow);
+            c.Rect(15, 24, 15, 27, b);
+            c.Tri(11, 26, 13, 27, 6, 31, Bone);
+            c.MirrorLeft();
+            c.Line(27, 3, 27, 27, S, 2.2f); c.Line(27, 6, 27, 27, W, 0.8f);
+            c.Rect(24, 6, 30, 7, Y); c.Rect(26, 2, 28, 5, DBrown); c.Px(27, 1, Y);
+            c.Outline(K);
+            return c.ToSprite();
+        });
+    }
+
+    // Снежная королева: платье-колокол, белые волосы, корона из кристаллов и посох
+    public static Sprite FrostQueen()
+    {
+        return Cached("frostqueen", () =>
+        {
+            var c = new PixelCanvas(32, 32);
+            Color a = new Color(0.45f, 0.7f, 0.95f), b = Dk(a), l = Lt(a), hair = new Color(0.92f, 0.96f, 1f), skin = new Color(0.85f, 0.9f, 1f);
+            c.Tri(16, 18, 4, 1, 16, 1, a);
+            c.Tri(16, 14, 8, 2, 16, 2, l);
+            c.Rect(12, 13, 15, 19, b);
+            c.Rect(13, 15, 15, 16, W);
+            c.Rect(9, 13, 11, 19, a);
+            c.Rect(10, 17, 12, 27, hair);
+            c.Ell(16, 23.5f, 4.5f, 4.5f, skin);
+            c.Rect(12, 26, 15, 28, hair);
+            c.Px(14, 23, new Color(0.2f, 0.6f, 1f)); c.Px(14, 24, new Color(0.2f, 0.6f, 1f));
+            c.Px(15, 21, new Color(0.6f, 0.7f, 0.9f));
+            c.Tri(12, 28, 13, 31, 14, 28, Cyan); c.Tri(14.5f, 28, 15.5f, 31.5f, 16.5f, 28, Cyan);
+            c.MirrorLeft();
+            c.Line(28, 1, 28, 24, S, 1.4f);
+            c.Tri(25.5f, 24, 30.5f, 24, 28, 31, Cyan); c.Px(28, 26, W);
+            c.Outline(K);
+            return c.ToSprite();
+        });
+    }
+
+    // Кракен: купол-голова, жёлтые глаза и щупальца
+    public static Sprite Kraken()
+    {
+        return Cached("kraken", () =>
+        {
+            var c = new PixelCanvas(32, 32);
+            Color a = new Color(0.55f, 0.2f, 0.45f), b = Dk(a), l = Lt(a), sucker = new Color(1f, 0.75f, 0.7f);
+            c.Line(9, 13, 2, 3, b, 2.6f); c.Line(2, 3, 5, 1, b, 1.6f);
+            c.Line(12, 12, 8, 1, a, 2.6f);
+            c.Line(15, 12, 14, 0, a, 2.2f);
+            c.Px(4, 5, sucker); c.Px(6, 8, sucker); c.Px(9, 4, sucker); c.Px(10, 7, sucker); c.Px(14, 3, sucker); c.Px(14, 6, sucker);
+            c.Ell(16, 20, 10.5f, 9.5f, a);
+            c.Ell(16, 24, 7f, 5f, l);
+            c.Ell(11.5f, 17.5f, 3f, 3f, Y); c.Rect(11, 16, 12, 19, K);
+            c.Px(9, 25, b); c.Px(13, 28, b); c.Px(8, 21, b);
+            c.Rect(14, 13, 15, 13, K);
+            c.MirrorLeft();
+            c.Outline(K);
+            return c.ToSprite();
+        });
+    }
+
+    // Повелитель демонов: крылья, рога, горящие глаза
+    public static Sprite DemonLord()
+    {
+        return Cached("demonlord", () =>
+        {
+            var c = new PixelCanvas(32, 32);
+            Color a = new Color(0.7f, 0.12f, 0.15f), b = Dk(a, 0.5f), l = Lt(a);
+            c.Tri(13, 20, 0, 28, 1, 8, b);
+            c.Line(13, 20, 0, 28, a, 1.2f); c.Line(13, 18, 1, 8, a, 1f);
+            c.Rect(11, 1, 14, 7, b); c.Rect(10, 1, 14, 1, K);
+            c.Ell(16, 13, 7f, 7.5f, a);
+            c.Ell(16, 14, 4f, 4.5f, l);
+            c.Rect(15, 9, 15, 18, b);
+            c.Ell(16, 24, 5f, 4.5f, a);
+            c.Rect(12, 24, 14, 25, K); c.Rect(13, 24, 14, 24, Y);
+            c.Rect(13, 21, 15, 21, K); c.Px(14, 20, Bone);
+            c.Tri(12, 26, 14, 27, 7, 31.5f, Bone); c.Tri(9, 30, 7, 31.5f, 9, 31.5f, O);
+            c.MirrorLeft();
+            c.Line(27, 2, 27, 22, DD, 1.4f);
+            c.Rect(24, 22, 30, 23, D); c.Rect(24, 23, 24, 27, S); c.Rect(27, 23, 27, 29, S); c.Rect(30, 23, 30, 27, S);
+            c.Outline(K);
+            return c.ToSprite();
+        });
+    }
+
     // ================= ОРУЖИЕ (28x12, хват в x=8) =================
 
     public const int WeaponGripX = 8;
@@ -1258,6 +1376,66 @@ public static class PixelArt
             case "ShurikenFan":
                 c.Tri(14, 11.5f, 8, 3, 20, 3, S); c.Tri(14, 0.5f, 8, 9, 20, 9, D); c.Ell(14, 6, 1.8f, 1.8f, DD);
                 c.Tri(3, 6, 8, 9, 8, 3, S); c.Tri(25, 6, 20, 9, 20, 3, S); break;
+            case "Magnum":
+                Pistol(c, S, 14); c.Ell(12, 7.5f, 3.4f, 3.4f, D); c.Px(12, 7, K); c.Rect(18, 9, 21, 10, DD); c.Rect(6, 2, 9, 5, DBrown); break;
+            case "Flintlock":
+                c.Rect(3, 3, 9, 6, Brown); c.Rect(6, 6, 24, 8, DBrown); c.Rect(9, 7, 24, 7, Y);
+                c.Rect(10, 8, 12, 10, DD); c.Px(12, 10, D); c.Rect(24, 5, 26, 9, Y); break;
+            case "P90":
+                c.Rect(2, 4, 22, 9, new Color(0.25f, 0.3f, 0.25f)); c.Rect(6, 9, 20, 10, Green); c.Rect(22, 6, 25, 7, S);
+                c.Rect(6, 1, 9, 4, DD); c.Rect(2, 4, 4, 8, DD); break;
+            case "Skorpion":
+                c.Rect(6, 5, 17, 8, DD); c.Rect(17, 6, 22, 7, S); c.Rect(6, 1, 8, 5, Brown); c.Rect(11, 0, 13, 5, D);
+                c.Line(3, 8, 6, 8, D, 1); c.Line(3, 8, 3, 5, D, 1); break;
+            case "AutoShotgun":
+                c.Rect(0, 4, 7, 7, DD); c.Rect(7, 5, 25, 8, D); c.Rect(7, 9, 23, 9, S); c.Ell(14, 3, 3.5f, 3, DD);
+                c.Rect(7, 1, 9, 5, DD); c.Rect(25, 6, 27, 7, S); break;
+            case "DragonBreath":
+                c.Rect(0, 3, 7, 7, new Color(0.5f, 0.12f, 0.1f)); c.Rect(7, 6, 23, 8, DD); c.Rect(7, 5, 23, 5, R);
+                c.Rect(7, 1, 9, 5, DBrown); c.Tri(23, 4, 23, 10, 27, 7, O); c.Px(14, 7, Y); c.Px(18, 7, Y); break;
+            case "BurstRifle":
+                Rifle(c, new Color(0.3f, 0.36f, 0.45f), DD, 15, true, true); c.Rect(10, 8, 20, 8, Cyan); break;
+            case "Longbow":
+                c.Line(12, 0, 16, 6, Brown, 2); c.Line(16, 6, 12, 11, Brown, 2); c.Line(12, 0, 12, 11, W, 1);
+                c.Line(6, 6, 25, 6, Lt(Brown), 1); c.Tri(25, 4.5f, 25, 7.5f, 27.5f, 6, S); c.Rect(4, 5, 6, 7, Green); break;
+            case "Barrett":
+                Rifle(c, new Color(0.3f, 0.3f, 0.26f), new Color(0.3f, 0.3f, 0.26f), 18, true, true);
+                c.Rect(24, 4, 27, 9, DD); c.Line(18, 4, 21, 0, D, 1); c.Line(18, 4, 15, 0, D, 1); break;
+            case "Tesla":
+                c.Rect(6, 5, 14, 8, D); c.Rect(6, 1, 9, 5, DD); c.Rect(14, 6, 19, 7, DD);
+                c.Ell(22, 6.5f, 4, 4, Cyan); c.Ring(22, 6.5f, 2.5f, 4, new Color(0.2f, 0.5f, 1f)); c.Ell(22, 6.5f, 1.2f, 1.2f, W);
+                c.Rect(10, 9, 12, 10, Cyan); break;
+            case "CryoCannon":
+                c.Rect(0, 4, 6, 8, S); c.Rect(6, 4, 21, 9, new Color(0.35f, 0.55f, 0.75f)); c.Rect(6, 9, 21, 9, Cyan);
+                c.Tri(21, 3, 21, 10, 27, 6.5f, Cyan); c.Tri(21, 5, 21, 8, 25, 6.5f, W); c.Rect(7, 0, 9, 4, D); c.Rect(12, 5, 15, 8, W); break;
+            case "GatlingLaser":
+                c.Rect(6, 4, 11, 9, W); c.Rect(11, 3, 25, 4, R); c.Rect(11, 6, 25, 7, S); c.Rect(11, 9, 25, 10, R);
+                c.Rect(23, 3, 26, 10, DD); c.Rect(6, 0, 9, 4, DD); c.Px(26, 6, R); break;
+            case "BlackHole":
+                c.Rect(0, 4, 7, 8, DD); c.Rect(7, 4, 15, 9, new Color(0.2f, 0.1f, 0.3f)); c.Rect(7, 0, 9, 4, DD);
+                c.Ell(20, 6.5f, 5.5f, 5.5f, K); c.Ring(20, 6.5f, 3.6f, 5.5f, new Color(0.55f, 0.25f, 0.95f)); c.Ell(20, 6.5f, 1.2f, 1.2f, new Color(0.9f, 0.7f, 1f)); break;
+            case "ClusterLauncher":
+                c.Rect(0, 4, 6, 7, DBrown); c.Rect(6, 3, 24, 10, new Color(0.4f, 0.42f, 0.3f));
+                c.Ell(11, 6.5f, 1.6f, 1.6f, K); c.Ell(16, 6.5f, 1.6f, 1.6f, K); c.Ell(21, 6.5f, 1.6f, 1.6f, K);
+                c.Rect(24, 3, 26, 10, DD); c.Rect(6, 0, 9, 3, DBrown); break;
+            case "MeteorStaff":
+                c.Line(1, 3, 19, 7, DBrown, 1.8f); c.Ell(22, 7, 4.2f, 4.2f, O); c.Ell(22, 7, 2.6f, 2.6f, Y); c.Ell(22, 7, 1.2f, 1.2f, W);
+                c.Tri(18, 10, 20, 12, 21, 10, R); c.Tri(24, 10, 26, 12, 25, 9, R); break;
+            case "BubbleGun":
+                c.Rect(6, 5, 17, 8, new Color(0.3f, 0.7f, 1f)); c.Rect(6, 1, 9, 5, Y); c.Rect(17, 6, 20, 7, Y);
+                c.Ring(23, 6.5f, 2.2f, 3.4f, Cyan); c.Px(22, 7, W); c.Ell(12, 10, 2.2f, 1.6f, new Color(1f, 0.6f, 0.85f)); break;
+            case "Kunai":
+                c.Rect(4, 5, 10, 6, DD); c.Ring(3, 5.5f, 1.2f, 2.2f, S); c.Rect(10, 4, 11, 7, D);
+                c.Tri(11, 3, 11, 8, 24, 5.5f, S); c.Line(12, 5.5f, 22, 5.5f, W, 1); c.Rect(6, 5, 9, 6, R); break;
+            case "Halberd":
+                c.Rect(0, 5, 22, 6, Brown); c.Tri(20, 2, 20, 9, 27.5f, 5.5f, S); c.Rect(16, 6, 20, 11, S); c.Tri(16, 11, 16, 6, 13, 11, D);
+                c.Rect(19, 4, 19, 7, Y); break;
+            case "Claymore":
+                c.Rect(2, 5, 6, 7, DBrown); c.Ell(1.5f, 6, 1.4f, 1.4f, Y); c.Rect(7, 1, 8, 11, Y); c.Rect(9, 4, 25, 8, S);
+                c.Rect(9, 6, 25, 6, W); c.Tri(25, 4, 25, 8, 27.5f, 6, S); c.Px(8, 6, R); break;
+            case "Nunchaku":
+                c.Rect(3, 4, 11, 7, DBrown); c.Rect(3, 4, 4, 7, Y); c.Line(11, 5.5f, 15, 8, D, 1); c.Line(15, 8, 17, 6, D, 1);
+                c.Line(17, 6, 25, 2, DBrown, 3); c.Px(24, 2, Y); break;
             default: Pistol(c, D, 13); break;
         }
     }
@@ -1418,6 +1596,10 @@ public static class PixelArt
             case "CrownedBoar": return Charger(new Color(0.65f, 0.4f, 0.2f), true);
             case "Dragon": return Dragon();
             case "Necromancer": return Necromancer();
+            case "GraveKnight": return GraveKnight();
+            case "FrostQueen": return FrostQueen();
+            case "Kraken": return Kraken();
+            case "DemonLord": return DemonLord();
             default: return Slime(new Color(0.9f, 0.25f, 0.25f));
         }
     }

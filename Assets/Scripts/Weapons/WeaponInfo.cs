@@ -103,6 +103,26 @@ public static class WeaponInfo
             case "Blunderbuss": text = "Nine pellets of pure chaos. Recoil will hurt your pride."; break;
             case "GoldenGun": text = "Shiny, accurate, and expensive-looking."; break;
             case "RustyBlade": text = "Emergency blade. Free to use when you run out of energy."; break;
+            case "Magnum": text = "Hand cannon. Huge kick, huge damage per bullet."; break;
+            case "Flintlock": text = "Antique pistol of the old keepers. Slow to reload, hits like a cannonball."; break;
+            case "P90": text = "Compact SMG with a huge magazine and a frantic fire rate."; break;
+            case "Skorpion": text = "Machine pistol that fires two bullets at once."; break;
+            case "AutoShotgun": text = "Automatic shotgun. Keeps the pellets coming."; break;
+            case "DragonBreath": text = "Shotgun loaded with incendiary shells. Sprays a cone of fire."; break;
+            case "BurstRifle": text = "Fires precise three-round bursts."; break;
+            case "Longbow": text = "Elven longbow. Silent arrows pierce through lines of enemies. Uses no energy."; break;
+            case "Barrett": text = "Anti-material rifle. One shot, one corridor cleared."; break;
+            case "Tesla": text = "Coil gun that throws erratic sparks of lightning."; break;
+            case "CryoCannon": text = "Fires a heavy ice shard that shatters in a freezing blast."; break;
+            case "GatlingLaser": text = "Spinning laser barrels. A stream of piercing red beams."; break;
+            case "BlackHole": text = "Launches a slow singularity that drifts through enemies and collapses in a giant blast."; break;
+            case "ClusterLauncher": text = "Fires three grenades at once in a wide spread."; break;
+            case "MeteorStaff": text = "Staff of the fallen star. Hurls exploding fireballs."; break;
+            case "BubbleGun": text = "Toy gun that shoots wobbly bubbles. Surprisingly painful."; break;
+            case "Kunai": text = "Throwing knives that slip through enemies. Uses no energy."; break;
+            case "Halberd": text = "Polearm with a long piercing thrust."; break;
+            case "Claymore": text = "Massive two-handed sword. Slow, wide and brutal."; break;
+            case "Nunchaku": text = "Lightning-fast flurry of strikes."; break;
         }
 
         WeaponData d = GameData.Weapons.ContainsKey(n) ? GameData.Weapons[n] : null;
